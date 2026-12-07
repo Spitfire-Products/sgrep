@@ -4,6 +4,10 @@ mod index;
 mod rg_input;
 mod splitter;
 
+#[cfg(target_env = "musl")]
+#[global_allocator]
+static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 use clap::{Parser, ValueEnum};
 use half::f16;
 use rayon::prelude::*;
